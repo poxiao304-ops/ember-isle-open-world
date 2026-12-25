@@ -1,18 +1,18 @@
-// Ember Isle — a make.fun "Best Open World Game" bounty entry.
+// Entry file for Ember Isle, my submission to the make.fun Best Open World Game bounty.
 //
-// The submission is a self-contained browser game: game/index.html launches a procedurally
-// painted top-down island (4400 x 4400 world units) drawn live with Canvas 2D and scored with
-// WebAudio synths, so it runs offline with no downloads, no image assets and no network calls.
-// Wander the village, wood, frostpeak and lake, wake all five shrines, then light the Great
-// Bonfire back in the village.
+// Everything the player sees lives in game/: an offline, single-page canvas adventure where a
+// lantern-carrying explorer roams a 4400-by-4400 island. All artwork is painted by code at
+// runtime and every sound is synthesized on the fly, so there is nothing to download and
+// nothing fetched over the wire. Find five dormant shrines across meadow, woodland, snow ridge
+// and lake shore, wake each one, then head home to kindle the village's Great Bonfire.
 //
-// This script delivers the entry: it copies game/ and the four screenshots in screenshots/
-// (first by filename is the cover) from beside this file into the output folder — /output, or
-// MAKEFUN_OUTPUT_DIR when that variable is set — and calls the vendored ./vendor/makefun-game.ts
-// to write dossier.json there: the bundle of source text and screenshot images the judges read.
+// Running this file stages the hand-in: game/ together with the JPEGs under screenshots/ (the
+// alphabetically first picture serves as the cover) are mirrored into the target directory,
+// which defaults to /output and honours MAKEFUN_OUTPUT_DIR, after which the bundled
+// vendor/makefun-game.ts helper assembles dossier.json from those files for the reviewers.
 //
-// Preview locally:  node serve.ts  then open http://localhost:8080
-// Dry-run delivery: MAKEFUN_OUTPUT_DIR=out node main.ts
+// Try it on your machine:  node serve.ts  then browse to  http://localhost:8080
+// Check the hand-in offline:  MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
