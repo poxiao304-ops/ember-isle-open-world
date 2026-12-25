@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&seed=1" },
+  { "name": "2-night-shrine.jpg", "query": "?shot=night&seed=1" },
+  { "name": "3-village-npc.jpg", "query": "?shot=village&seed=1" },
+  { "name": "4-snow-lake.jpg", "query": "?shot=snow&seed=1" }
+]
