@@ -1,16 +1,18 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Ember Isle — a make.fun "Best Open World Game" bounty entry.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// The submission is a self-contained browser game: game/index.html launches a procedurally
+// painted top-down island (4400 x 4400 world units) drawn live with Canvas 2D and scored with
+// WebAudio synths, so it runs offline with no downloads, no image assets and no network calls.
+// Wander the village, wood, frostpeak and lake, wake all five shrines, then light the Great
+// Bonfire back in the village.
+//
+// This script delivers the entry: it copies game/ and the four screenshots in screenshots/
+// (first by filename is the cover) from beside this file into the output folder — /output, or
+// MAKEFUN_OUTPUT_DIR when that variable is set — and calls the vendored ./vendor/makefun-game.ts
+// to write dossier.json there: the bundle of source text and screenshot images the judges read.
+//
+// Preview locally:  node serve.ts  then open http://localhost:8080
+// Dry-run delivery: MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
